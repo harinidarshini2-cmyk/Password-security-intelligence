@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A privacy-first password strength analyzer with local intelligent guidance and optional breach checking.">
+  <title>Secure Password Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark">S</div>
+      <div><p class="eyebrow">PERSONAL SECURITY TOOLKIT</p><h1>Secure Password Analyzer</h1></div>
+      <span class="privacy-pill">● Local-first</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">PASSWORD HEALTH CHECK</p>
+      <h2>Build stronger passwords.<br><span>Protect what matters.</span></h2>
+      <p>Get an instant strength assessment, clear improvement tips, and an optional privacy-preserving breach check.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><div><h3>Analyze your password</h3><p>Your password stays in this app and is not saved.</p></div><span class="lock">⌑</span></div>
+      <label for="password">Password</label>
+      <div class="password-wrap">
+        <input id="password" type="password" maxlength="256" placeholder="Enter a password to analyze" autocomplete="new-password">
+        <button id="toggle" class="text-button" type="button">Show</button>
+      </div>
+      <div class="meter-track"><div id="meter" class="meter-fill"></div></div>
+      <div class="score-line"><strong id="strength">Not entered</strong><span id="score">0 / 100</span></div>
+      <p id="summary" class="muted">Your password is analyzed locally in this app.</p>
+      <div class="stat-grid">
+        <div class="stat"><span>Estimated entropy</span><strong id="entropy">0 bits</strong></div>
+        <div class="stat"><span>Length</span><strong id="length">0 characters</strong></div>
+      </div>
+      <h4>Security checklist</h4>
+      <ul id="checks" class="check-list"><li>Enter a password to see the checks.</li></ul>
+      <h4>Intelligent recommendations</h4>
+      <ul id="tips" class="tips-list"><li>Recommendations appear as you type.</li></ul>
+      <div class="actions">
+        <button id="breach" class="button secondary" type="button">Check known breaches</button>
+        <button id="clear" class="button ghost" type="button">Clear</button>
+      </div>
+      <p id="breach-result" class="breach-result" aria-live="polite"></p>
+      <p class="fine-print">Breach check is optional. It uses the Have I Been Pwned k-anonymity range API: only the first 5 characters of a SHA-1 hash are sent, never the password or full hash.</p>
+    </section>
+
+    <section class="panel generator">
+      <div><p class="eyebrow">SECURE GENERATOR</p><h3>Create a passphrase</h3><p class="muted">Generate a memorable passphrase using secure random choices.</p></div>
+      <div class="generator-row"><input id="generated" readonly placeholder="Your generated passphrase"><button id="generate" class="button" type="button">Generate</button></div>
+      <button id="copy" class="text-button copy-button" type="button">Copy passphrase</button>
+      <p class="fine-print">Generated locally with Python's cryptographically secure secrets module.</p>
+    </section>
+
+    <footer><span>Secure Password Analyzer · Student project</span><span>Privacy-first by design</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
