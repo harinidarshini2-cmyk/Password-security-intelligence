@@ -114,5 +114,4 @@ Replace the remote URL with your own repository URL. Never commit real passwords
 - Add accessibility improvements and localization.
 - Add optional explainable ML classification only after collecting a safe, non-sensitive training dataset. Never train on users' real passwords.
 
-## License
-MIT — add a `LICENSE` file if you intend to publish this project under the MIT license.
+
